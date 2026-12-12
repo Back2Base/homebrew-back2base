@@ -5,23 +5,23 @@
 class Back2base < Formula
   desc "Containerized Claude Code with curated MCP servers"
   homepage "https://back2base.net"
-  version "0.120.0"
+  version "0.121.0"
   license "MIT"
 
   depends_on "docker" => :optional
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/back2base/back2base-dist/releases/download/v0.120.0/back2base_darwin_amd64.tar.gz"
-      sha256 "886d8cb5ff175d4573b106af2ea03a79bb7630ab5d11bf2d80572d24c75491f1"
+      url "https://github.com/back2base/back2base-dist/releases/download/v0.121.0/back2base_darwin_amd64.tar.gz"
+      sha256 "5938fbf1a4d7cd127cb2710ba6572252833383ab34a447077e0df02a5b32e4f4"
 
       define_method(:install) do
         bin.install "back2base"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/back2base/back2base-dist/releases/download/v0.120.0/back2base_darwin_arm64.tar.gz"
-      sha256 "c5dd677ece39948c0be68e7cf73be8329eae007b73a041459fe2af141b6e1ce9"
+      url "https://github.com/back2base/back2base-dist/releases/download/v0.121.0/back2base_darwin_arm64.tar.gz"
+      sha256 "2999a9a0a82108b35d2c255163c9a77773e8377b5fb7595b2177c84cad8dd58a"
 
       define_method(:install) do
         bin.install "back2base"
@@ -31,15 +31,15 @@ class Back2base < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/back2base/back2base-dist/releases/download/v0.120.0/back2base_linux_amd64.tar.gz"
-      sha256 "24a9fbb1bb871972fbcc50444fc2c060fe53581371b261a09f3ada9da1deeba6"
+      url "https://github.com/back2base/back2base-dist/releases/download/v0.121.0/back2base_linux_amd64.tar.gz"
+      sha256 "f254984b6d259235bfb0002d19df398d98f6397aca09ebd88690ac8640071895"
       define_method(:install) do
         bin.install "back2base"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/back2base/back2base-dist/releases/download/v0.120.0/back2base_linux_arm64.tar.gz"
-      sha256 "ef0a7bf41b2b0f7e43afeea28af62ed8704d4f3dd090178f64e16daa730d8761"
+      url "https://github.com/back2base/back2base-dist/releases/download/v0.121.0/back2base_linux_arm64.tar.gz"
+      sha256 "5b4a2fc3de7b5dc315b1ac2ea4640ebe2a3650004b524a0586ccab31157b9a2e"
       define_method(:install) do
         bin.install "back2base"
       end
