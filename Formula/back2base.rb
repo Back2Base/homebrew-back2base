@@ -5,23 +5,23 @@
 class Back2base < Formula
   desc "Containerized Claude Code with curated MCP servers"
   homepage "https://back2base.net"
-  version "0.130.0"
+  version "0.131.0"
   license "MIT"
 
   depends_on "docker" => :optional
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/back2base/back2base-dist/releases/download/v0.130.0/back2base_darwin_amd64.tar.gz"
-      sha256 "6d353e1fb8b6107ec49fc4c0e42ba02e9c8aa667c303afbbeb4274c3b168bcca"
+      url "https://github.com/back2base/back2base-dist/releases/download/v0.131.0/back2base_darwin_amd64.tar.gz"
+      sha256 "1cf82df8beaa6e47910d04d8ab5aa7b72293e38f709ef91b7e7787141e07d89b"
 
       define_method(:install) do
         bin.install "back2base"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/back2base/back2base-dist/releases/download/v0.130.0/back2base_darwin_arm64.tar.gz"
-      sha256 "02f0493fe86b3f1d2286817efee2feba82acef0192236603f2a1634609790fe2"
+      url "https://github.com/back2base/back2base-dist/releases/download/v0.131.0/back2base_darwin_arm64.tar.gz"
+      sha256 "cac3c72a7fb3fe7cee23c182daabddec029ddaf10060639b48a74381c86374f9"
 
       define_method(:install) do
         bin.install "back2base"
@@ -31,15 +31,15 @@ class Back2base < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/back2base/back2base-dist/releases/download/v0.130.0/back2base_linux_amd64.tar.gz"
-      sha256 "f4a8b833ed2f8333b044c598940a4172d267b6356904380e961a30ba1ec4ec94"
+      url "https://github.com/back2base/back2base-dist/releases/download/v0.131.0/back2base_linux_amd64.tar.gz"
+      sha256 "a6890e83b11ba8c633a38df80471343359f72ca681853c00ba3c407d20ab2f71"
       define_method(:install) do
         bin.install "back2base"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/back2base/back2base-dist/releases/download/v0.130.0/back2base_linux_arm64.tar.gz"
-      sha256 "51536934285c7b9be651a83ab6c3a02a1da1ebbc3b035ba17456d5331c51d3fe"
+      url "https://github.com/back2base/back2base-dist/releases/download/v0.131.0/back2base_linux_arm64.tar.gz"
+      sha256 "5a30332e671c838e908eb559ed1193785151fbeba3c945d3481e09e6758d4026"
       define_method(:install) do
         bin.install "back2base"
       end
@@ -59,7 +59,7 @@ class Back2base < Formula
   end
 
   def caveats
-    <<~EOS
+    <<~'EOS'
       back2base launches a containerized Claude Code session.
 
       First run pulls the base image (~500MB) and builds a thin local
